@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استعد...</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;background:#000;color:#eee;font-family:Lalezar,Tahoma,sans-serif;text-align:center;overflow:hidden}
+section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+[hidden]{display:none}
+#intro p{font-size:clamp(1.8rem,7vw,3.5rem);margin:0 0 40px;line-height:1.7;color:#d3121f;text-shadow:0 0 25px #7a000a;animation:shake .25s infinite}
+button{font:inherit;font-size:1.5rem;background:none;color:#eee;border:2px solid #d3121f;border-radius:6px;padding:8px 34px;cursor:pointer}
+h1{position:relative;font-weight:400;font-size:clamp(2.4rem,min(11vw,10vh),6rem);line-height:1.4;margin:0;text-shadow:0 0 18px #cfd3d8,0 0 50px #8a9099;animation:in 1.5s}
+.smoke{position:fixed;bottom:-90px;width:130px;height:130px;border-radius:50%;background:#aab0b8;filter:blur(30px);opacity:0;animation:up 6s linear infinite}
+@keyframes up{25%{opacity:.4}100%{transform:translateY(-100vh) scale(2);opacity:0}}
+@keyframes shake{50%{transform:translate(2px,-1px)}}
+@keyframes in{from{opacity:0;transform:scale(3)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<section id="intro">
+  <p>ما ستراه الآن يتجاوز الحدود<br>فاستعد...</p>
+  <button onclick="start()">أنا مستعد</button>
+</section>
+<section id="main" hidden>
+  <h1>دخان كتير<br>كفتة قليل<br>يا أموله</h1>
+  <svg viewBox="0 0 400 130" role="img" aria-label="شواية عليها كفتة" style="position:relative;width:min(92vw,460px);margin-top:20px">
+    <path d="M40 60h320l-30 55H70z" fill="#2b2e33"/>
+    <g fill="#ff6a1a"><circle cx="110" cy="66" r="9"/><circle cx="170" cy="70" r="11"/><circle cx="235" cy="66" r="10"/><circle cx="295" cy="70" r="9"/></g>
+    <path d="M35 58h330M80 48v24M150 48v24M250 48v24M320 48v24" stroke="#9aa0a8" stroke-width="5"/>
+    <g stroke="#c9ccd1" stroke-width="4"><path d="M45 25h310M45 45h310"/></g>
+    <g fill="#8a4523"><rect x="90" y="15" width="95" height="20" rx="10"/><rect x="215" y="15" width="95" height="20" rx="10"/><rect x="150" y="35" width="100" height="20" rx="10"/></g>
+    <path d="M112 17l-6 16M138 17l-6 16M164 17l-6 16M237 17l-6 16M263 17l-6 16M289 17l-6 16M175 37l-6 16M202 37l-6 16M229 37l-6 16" stroke="#3f1d0e" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+</section>
+<script>
+function start(){
+  intro.hidden=true; main.hidden=false;
+  try{
+    const a=new (window.AudioContext||window.webkitAudioContext)(), o=a.createOscillator(), v=a.createGain();
+    o.type='sawtooth'; o.frequency.setValueAtTime(110,a.currentTime);
+    o.frequency.exponentialRampToValueAtTime(35,a.currentTime+2);
+    v.gain.setValueAtTime(.15,a.currentTime);
+    v.gain.exponentialRampToValueAtTime(.001,a.currentTime+2.2);
+    o.connect(v); v.connect(a.destination); o.start(); o.stop(a.currentTime+2.2);
+  }catch(e){}
+  for(let i=0;i<18;i++){
+    const s=document.createElement('div');
+    s.className='smoke';
+    s.style.left=Math.random()*100-10+'%';
+    s.style.animationDelay=Math.random()*5+'s';
+    main.prepend(s);
+  }
+}
+</script>
+</body>
+</html>
